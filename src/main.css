@@ -1,0 +1,28 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  transition: all 0.3s ease-in-out;
+  margin-top: 60px;
+}
+
+body.theme1 {
+  @apply bg-white text-gray-900 font-sans;
+}
+
+body.theme2 {
+  @apply bg-gray-900 text-gray-100 font-serif;
+}
+
+body.theme3 {
+  background-color: #C5DFF8;
+  
+  header {
+    background-color: #C5DFF8;
+  }
+
+  .product-card {
+        background-color: #A0BFE0;
+  }
+}

@@ -5,9 +5,374 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: all 0.3s ease;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+}
+
+/* Utility classes */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* THEME 1: Minimalist Light (Default) */
+.theme1 {
+  background: #ffffff;
+  color: #333333;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+.theme1 header {
+  background: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  border-bottom: 1px solid #e5e5e5;
+  z-index: 50;
+}
+.theme1 .nav-link {
+  color: #666666;
+  font-weight: 400;
+  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0;
+  background: none;
+  transition: color 0.2s;
+}
+.theme1 .nav-link:hover {
+  color: #000000;
+  text-decoration: underline;
+}
+.theme1 .product-card {
+  background: #ffffff;
+  border-radius: 0;
+  box-shadow: none;
+  border: 1px solid #e5e5e5;
+  padding: 1.5rem;
+  margin: 0;
+}
+.theme1 .product-image {
+  background: #f8f8f8;
+  border-radius: 0;
+}
+.theme1 .theme-selector {
+  background: #f8f8f8;
+  color: #333333;
+  border-radius: 0;
+  border: 1px solid #e5e5e5;
+  font-size: 0.9rem;
+  padding: 0.25rem 0.75rem;
+}
+.theme1 .product-card button {
+  background: #f8f8f8;
+  color: #333333;
+  border: 1px solid #e5e5e5;
+  border-radius: 0;
+  font-size: 0.9rem;
+  box-shadow: none;
+}
+.theme1 .product-card button:hover {
+  background: #e5e5e5;
+}
+
+/* THEME 2: Dark Sidebar Serif */
+.theme2 {
+  background: #1a1a1a;
+  color: #ffffff;
+  font-family: 'Merriweather', Georgia, serif;
+}
+.theme2 header {
+  display: none !important;
+}
+.theme2-sidebar {
+  background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%) !important;
+  border-right: 2px solid #333333;
+  font-family: 'Merriweather', Georgia, serif;
+  box-shadow: 0 0 32px 0 rgba(0,0,0,0.5);
+  z-index: 50;
+}
+.theme2 .nav-link {
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  transition: background 0.2s, color 0.2s;
+  font-family: 'Merriweather', Georgia, serif;
+}
+.theme2 .nav-link.bg-teal-600 {
+  background: #38b2ac;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(56,178,172,0.3);
+}
+.theme2 .nav-link:hover {
+  background: #333333;
+  color: #38b2ac;
+}
+.theme2 .product-card {
+  background: #2d2d2d;
+  border-radius: 1rem;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  border: 1px solid #333333;
+  padding: 2rem;
+  margin: 1rem 0;
+}
+.theme2 .product-image {
+  background: #1a1a1a;
+  border-radius: 0.5rem;
+}
+.theme2 .theme-selector {
+  background: #2d2d2d;
+  color: #ffffff;
+  border-radius: 0.5rem;
+  border: 1px solid #333333;
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  font-family: 'Merriweather', Georgia, serif;
+}
+.theme2 .product-card button {
+  background: #38b2ac;
+  color: #ffffff;
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  font-family: 'Merriweather', Georgia, serif;
+}
+.theme2 .product-card button:hover {
+  background: #319795;
+}
+.theme2 h1, .theme2 h2, .theme2 h3, .theme2 h4 {
+  font-family: 'Merriweather', Georgia, serif;
+  color: #38b2ac;
+}
+.theme2 p, .theme2 span, .theme2 li {
+  font-family: 'Merriweather', Georgia, serif;
+  color: #e5e5e5;
+}
+.theme2 .theme2-nav-link,
+.theme2 .theme2-theme-selector {
+  background: transparent;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  border: none;
+  font-family: 'Merriweather', Georgia, serif;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.theme2 .theme2-theme-selector:focus,
+.theme2 .theme2-theme-selector:hover {
+  background: #333333;
+  color: #38b2ac;
+  outline: none;
+  box-shadow: 0 0 0 2px #38b2ac44;
+}
+.theme2 .theme2-theme-selector option {
+  color: #222;
+  background: #fff;
+}
+
+/* THEME 3: Colorful Grid (Color Hunt Palette) - HIGH SPECIFICITY */
+html body.theme3 {
+  background: linear-gradient(-45deg, #FFF2E0, #C0C9EE, #A2AADB, #898AC4, #FFF2E0) !important;
+  background-size: 400% 400% !important;
+  animation: gradientShift 15s ease infinite !important;
+  min-height: 100vh !important;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50% !important; }
+  50% { background-position: 100% 50% !important; }
+  100% { background-position: 0% 50% !important; }
+}
+
+html body.theme3 * { /* Added this to ensure text color applies widely */
+  color: #22223b !important;
+}
+
+html body.theme3 {
+  background: linear-gradient(-45deg, #FFF2E0, #C0C9EE, #A2AADB, #898AC4, #FFF2E0) !important;
+  background-size: 400% 400% !important;
+  animation: gradientShift 15s ease infinite !important;
+  color: #22223b !important;
+  font-family: 'Pacifico', cursive, sans-serif !important;
+}
+
+/* Force grid layout for Theme 3 */
+html body.theme3 .grid {
+  display: grid !important;
+  grid-template-columns: repeat(1, 1fr) !important;
+  gap: 2rem !important;
+}
+
+@media (min-width: 640px) {
+  html body.theme3 .grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body.theme3 .grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  html body.theme3 .grid {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+html body.theme3 header {
+  background: rgba(255, 242, 224, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  box-shadow: 0 8px 32px rgba(137,138,196,0.15) !important;
+  border-bottom: 3px solid rgba(160,160,160,0.1) !important;
+  z-index: 50 !important;
+}
+
+html body.theme3 .nav-link {
+  color: #898AC4 !important;
+  font-weight: 700 !important;
+  font-size: 1.3rem !important;
+  padding: 1rem 2rem !important;
+  border-radius: 3rem !important;
+  background: rgba(192,201,238,0.3) !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-family: 'Pacifico', cursive, sans-serif !important;
+  border: 2px solid transparent !important;
+  box-shadow: 0 4px 15px rgba(137,138,196,0.1) !important;
+}
+html body.theme3 .nav-link:hover {
+  background: linear-gradient(135deg, #C0C9EE, #A2AADB) !important;
+  color: #22223b !important;
+  transform: translateY(-3px) scale(1.05) !important;
+  box-shadow: 0 8px 25px rgba(137,138,196,0.25) !important;
+  border-color: #898AC4 !important;
+}
+
+html body.theme3 .product-card {
+  background: linear-gradient(135deg, #C0C9EE 0%, #A2AADB 100%) !important;
+  border-radius: 2.5rem !important;
+  box-shadow: 0 12px 40px rgba(137,138,196,0.2) !important;
+  border: 4px solid #898AC4 !important;
+  padding: 2.5rem 2rem !important;
+  margin: 0 !important;
+  font-family: 'Pacifico', cursive, sans-serif !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+html body.theme3 .product-card::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -100% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent) !important;
+  transition: left 0.5s !important;
+}
+
+html body.theme3 .product-card:hover::before {
+  left: 100% !important;
+}
+
+html body.theme3 .product-card:hover {
+  transform: translateY(-10px) rotate(-2deg) scale(1.03) !important;
+  box-shadow: 0 20px 60px rgba(137,138,196,0.3) !important;
+  border-color: #FFF2E0 !important;
+}
+
+html body.theme3 .product-image {
+  background: linear-gradient(135deg, #FFF2E0, #C0C9EE) !important;
+  border-radius: 2rem !important;
+  padding: 1rem !important;
+  box-shadow: 0 8px 25px rgba(137,138,196,0.15) !important;
+  transition: all 0.3s ease !important;
+}
+
+html body.theme3 .product-card:hover .product-image {
+  transform: scale(1.05) !important;
+  box-shadow: 0 12px 35px rgba(137,138,196,0.25) !important;
+}
+
+html body.theme3 .theme-selector {
+  background: linear-gradient(135deg, #A2AADB, #898AC4) !important;
+  color: #FFF2E0 !important;
+  border-radius: 2.5rem !important;
+  border: 3px solid #C0C9EE !important;
+  font-size: 1.2rem !important;
+  padding: 0.75rem 2rem !important;
+  font-family: 'Pacifico', cursive, sans-serif !important;
+  box-shadow: 0 6px 20px rgba(137,138,196,0.2) !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-weight: bold !important;
+}
+html body.theme3 .theme-selector:hover,
+html body.theme3 .theme-selector:focus {
+  background: linear-gradient(135deg, #898AC4, #A2AADB) !important;
+  color: #FFF2E0 !important;
+  transform: translateY(-2px) scale(1.05) !important;
+  box-shadow: 0 10px 30px rgba(137,138,196,0.3) !important;
+}
+
+html body.theme3 .product-card button {
+  background: linear-gradient(135deg, #898AC4 0%, #A2AADB 100%) !important;
+  color: #FFF2E0 !important;
+  border: none !important;
+  border-radius: 2.5rem !important;
+  font-size: 1.2rem !important;
+  font-family: 'Pacifico', cursive, sans-serif !important;
+  box-shadow: 0 6px 20px rgba(137,138,196,0.2) !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+  font-weight: bold !important;
+  padding: 0.75rem 2rem !important;
+  border: 2px solid transparent !important;
+}
+html body.theme3 .product-card button:hover {
+  background: linear-gradient(135deg, #C0C9EE, #898AC4) !important;
+  color: #22223b !important;
+  transform: translateY(-3px) scale(1.05) !important;
+  box-shadow: 0 10px 30px rgba(137,138,196,0.3) !important;
+  border-color: #FFF2E0 !important;
+}
+
+/* Enhanced title styling for Theme 3 */
+html body.theme3 h1 {
+  text-shadow: 2px 2px 4px rgba(137,138,196,0.3) !important;
+  animation: titleGlow 3s ease-in-out infinite alternate !important;
+}
+
+@keyframes titleGlow {
+  from { filter: drop-shadow(0 0 5px rgba(137,138,196,0.5)) !important; }
+  to { filter: drop-shadow(0 0 15px rgba(137,138,196,0.8)) !important; }
+}
+
+/* Common animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .theme1, .theme2, .theme3 {
+    background-attachment: scroll;
+  }
 }
